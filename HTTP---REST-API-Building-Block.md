@@ -91,8 +91,9 @@ Some resources support a “soft-delete”, where the resource is not completely
 
 #### HTTP Status Code
 The most common success status codes for DELETE requests are:
-# 200: In cases where a response body is needed (which should be rare). Note that once a resource has been deleted, a subsequent call to the same DELETE endpoint should result in a 404 Not Found error, not a 2xx, since the request to delete the resource cannot be fulfilled.
-# 204: If the response doesn’t have a body.
+* 200: In cases where a response body is needed (which should be rare). Note that once a resource has been deleted, a subsequent call to the same DELETE endpoint should result in a 404 Not Found error, not a 2xx, since the request to delete the resource cannot be fulfilled.
+* 204: If the response doesn’t have a body.
+
 #### Safety and Idempotency
 * The implementation of a DELETE method cannot be safe.
 * The implementation of a DELETE method cannot be idempotent.
