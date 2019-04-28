@@ -239,8 +239,9 @@ Example
 Select lists the properties that will be returned in the response body. The parameter’s value is a comma-separated list of properties given in dot-notation as they appear in the response.
   
 **NOTE** select is a bandwidth reduction parameter and need only be used in operations that, by default, deliver sizable response bodies.  
+  
 Default  
 If select is null, the response body should contain the full set of response properties as defined by the API.
-
+  
 Example  
 /retail-card/accounts/12345/transactions?select=transactionId,amount,merchantName
