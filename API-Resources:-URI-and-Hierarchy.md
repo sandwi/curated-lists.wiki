@@ -1,6 +1,6 @@
 URIs play a critical role in communicating the capabilities of REST APIs. 
 
-By URI are only those parts of the URL that appear after the HTTP scheme and domain i.e. everything after https://api.MyCo.com.
+URIs are only those parts of the URL that appear after the HTTP scheme and domain i.e. everything after https://api.MyCo.com.
 
 # URL Elements
 The elements that make up an API URL are:
