@@ -91,8 +91,8 @@ Example
 Some data-retrieval web APIs allow the consumer to include a file extension at the end of the URL as way to specify the MIME type of the data that’s returned. Instead, you must use an Accept or Content-Type header to perform content negotiation.
 
 Examples  
-    • Incorrect: /customers/{customerId}/customer-activity-log.json
-    • Incorrect: /customers/{customerId}/customer-activity-log.pdf
+* Incorrect: /customers/{customerId}/customer-activity-log.json  
+* Incorrect: /customers/{customerId}/customer-activity-log.pdf
 
 ## Business Domains
 A URL’s business domain does two things:
@@ -213,8 +213,8 @@ The value of the sort parameter is a comma-separated list of sort directives in 
 property	directive
 
 where  
-* property is the name of a response property given in dot-notation
-* direction is an optional token that gives the direction of the sort, either ASC (ascending) or DESC (descending). If the direction token is omitted, ASC is used.
+* property is the name of a response property given in dot-notation  
+* direction is an optional token that gives the direction of the sort, either ASC (ascending) or DESC (descending). If the direction token is omitted, ASC is used.  
   
 If the parameter contains multiple directives, later directives are used as tie-breaker for earlier directive (last one wins).
   
@@ -225,23 +225,22 @@ Example
 Sort by merchant name first, and then by descending monetary amount:  
 * /retail-card/accounts/12345/transactions?sort=merchant,amount|DESC
 
-
-                4.7.1.4 Total Record Count: count
+#### Total Record Count: count
 The count parameter applies to APIs that return multiple records in an array. It’s a Boolean parameter that when to set to true tells the API to include count property in the response body. The count property gives the total number of records that the API has fund after filtering has been applied.
 
 count is typically only used in conjunction with the pagination parameters.
-
+  
 Default false
-
-Example
+  
+Example  
 /retail-card/accounts/12345/transactions?offset=50&limit=10&count=true
 
-                4.7.1.5 Response Property Inclusion: select
+#### Response Property Inclusion: select
 Select lists the properties that will be returned in the response body. The parameter’s value is a comma-separated list of properties given in dot-notation as they appear in the response.
-
-NOTE select is a bandwidth reduction parameter and need only be used in operations that, by default, deliver sizable response bodies.
-Default
+  
+**NOTE** select is a bandwidth reduction parameter and need only be used in operations that, by default, deliver sizable response bodies.  
+Default  
 If select is null, the response body should contain the full set of response properties as defined by the API.
 
-Example
+Example  
 /retail-card/accounts/12345/transactions?select=transactionId,amount,merchantName
