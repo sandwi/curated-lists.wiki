@@ -15,10 +15,10 @@ A key component of the API usability is simplicity, by which mean the following:
    * Test & Learn: The application developers should be able to quickly try out the API with sample request and responses on the API Portal itself. 
 
 ## Making APIs Usable
-* Conform to the HTTP design standards  
+### Conform to the HTTP design standards  
 APIs that leverage the semantics of the HTTP protocol have built-in advantages. Most important, application developers don’t need to read as much documentation or learn new standards in order to get up and running quickly. In addition, by conforming to HTTP semantics, the APIs will have a baseline consistency that will lower the learning curve for our internal API producers.
 
-* Design APIs for use across clients and channels  
+### Design APIs for use across clients and channels  
 APIs should not be built for the needs of a specific client or channel. API should be client agnostic, allowing any client application to take advantage of an API. This will increase re-use as well as reduce future work and allow more productive experimentation and testing of new and innovative applications built on a strong base of APIs.
    
 # API Design
