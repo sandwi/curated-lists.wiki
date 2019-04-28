@@ -242,14 +242,13 @@ In the above example, the server has created a new resource, indicated by the 20
 New custom headers should be formatted as Title-Case-With-Hyphens.
 
 #### Channel-Type
-Channel-Type identifies the channel through which a customer invoked the API. Some examples:
-    • Web
-    • MobileWeb
-    • Mobile
-    • PhoneCall
-    • IVR
-    • AgentServicing
-    • PartnerXXX
+Channel-Type identifies the channel through which a customer invoked the API. Some examples:  
+* Web
+* MobileWeb (mobile browser)
+* Mobile
+* CSR
+* IVR
+* PartnerXXX
 
 It’s the responsibility of each API that uses the Channel-Type header to list and describe the values the header takes.
 
