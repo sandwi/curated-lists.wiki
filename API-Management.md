@@ -24,6 +24,6 @@ APIs should not be built for the needs of a specific client or channel. API shou
 # API Design
 * [HTTP - REST API Building-Block](https://github.com/sandwi/curated-lists/wiki/HTTP---REST-API-Building-Block)  
 * [API Resources - URIs and the Hierarchy](https://github.com/sandwi/curated-lists/wiki/API-Resources:-URI-and-Hierarchy)  
-* API Versioning
+* [API Versioning](https://github.com/sandwi/curated-lists/wiki/API-Versioning)
 * [API Naming Conventions](https://github.com/sandwi/curated-lists/wiki/API-Naming-Conventions)
 * API Security
