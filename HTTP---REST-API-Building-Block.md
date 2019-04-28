@@ -98,6 +98,29 @@ The most common success status codes for DELETE requests are:
 * The implementation of a DELETE method cannot be safe.
 * The implementation of a DELETE method cannot be idempotent.
 
+### OPTIONS
+The OPTIONS method is a somewhat obscure part of the HTTP standard that could be used today with a strong impact on the interconnectedness of the interwebs while requiring minimal effort. It’s role is well defined in RFC2616.  
+To quote the spec:  
+`This method allows the client to determine the options and/or requirements associated with a resource, or the capabilities of a server, without implying a resource action or initiating a resource retrieval.`
+
+OPTIONS is used to implement [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) and its [pre-flight](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#Preflighted_requests) step.
+
+`
+Modern browsers (e.g Chrome, Firefox, Microsoft Edge, Safari etc.) implement CORS "preflighted" requests first, they send an HTTP request by the OPTIONS method to the resource on the other domain, in order to determine whether the actual request is safe to send. Cross-site requests are preflighted like this since they may have implications to user data.
+`
+
+#### HTTP Status Code
+The most common success status codes for OPTIONS requests are:
+* 200: The response usually is 200 OK with standard CORS headers. The CORS headers can be:
+   * Access-Control-Allow-Origin: * or list of domains that are allowed to send requests
+   * Access-Control-Allow-Methods: POST, PUT, DELETE, PATCH, GET, OPTIONS (list of HTTP methods that are allowed)
+   * Access-Control-Allow-Headers: Content-Type, Accept, <Custom-Headers> (list of headers that are allowed)
+   * Access-Control-Max-Age: 86400
+
+#### Safety and Idempotency
+* The implementation of a OPTIONS method is safe.
+* The implementation of a OPTIONS method is idempotent.
+
 ## HTTP Status Codes
 The HTTP specification defines a wide variety of acceptable status codes. However, we recognize a subset. The following sections provide
 ###  2xx Status Codes
