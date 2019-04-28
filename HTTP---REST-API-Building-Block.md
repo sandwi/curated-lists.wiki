@@ -118,8 +118,8 @@ The most common success status codes for OPTIONS requests are:
    * Access-Control-Max-Age: 86400
 
 #### Safety and Idempotency
-* The implementation of a OPTIONS method is safe.
-* The implementation of a OPTIONS method is idempotent.
+* The implementation of an OPTIONS method is safe.
+* The implementation of an OPTIONS method is idempotent.
 
 ## HTTP Status Codes
 The HTTP specification defines a wide variety of acceptable status codes. However, we recognize a subset. The following sections provide
