@@ -21,39 +21,38 @@ GET indicates a request to retrieve one or more resources. The request URI and q
 GET requests should be used to retrieve information about any type of addressable resource. Two important use cases are:
     • Retrieve a specific resource instance. The instance is usually identified by ID in the request URI.
     • Retrieve a list of instances of the same resource. The resource is identified by the name in the request URI. The se of instances that are returned may be filtered by using query parameters. 
-#### HTTP Status Code
-A successful GET request returns one for the following status codes:
-    • 200: The requested information was successfully retrieved and can be found in the response body. Also used when a GET is issued for a collection and no matching items are returned in the response array.
-    • 203: The information that was retrieved was incomplete.
-    • 204: The information was successful; the response doesn’t contain body.
-    • 304: This is used if the If-Modified-Since header was included in the request. The 304 code means that the requested resource hasn’t been modified since the date given in the header, and so it isn’t returned in the body.
+##### HTTP Status Code
+A successful GET request returns one for the following status codes: 
+* 200: The requested information was successfully retrieved and can be found in the response body. Also used when a GET is issued for a collection and no matching items are returned in the response array.
+* 203: The information that was retrieved was incomplete.
+* 204: The information was successful; the response doesn’t contain body.
+* 304: This is used if the If-Modified-Since header was included in the request. The 304 code means that the requested resource hasn’t been modified since the date given in the header, and so it isn’t returned in the body.
 
-                3.1.1.2 Safety and Idempotency
-    • The implementation of a GET method must be safe.
-    • The implementation of a GET method must be idempotent.
+**Safety and Idempotency**  
+* The implementation of a GET method must be safe.
+* The implementation of a GET method must be idempotent.
 
-            3.1.2 POST
-POST method has multiple uses:
-
-    • To create a new resource instance. The request URI identifies the resource that the new instance is subordinate to. The new instance is populated with the data that’s provided in the message body. This is the most common use of POST.
-    • For functional resources. This is an API that performs an action without acting on a true resource, hence it is known as a functional resource. For these cases, the resource name is modeled as a /verb-noun phrase, and must be called with a POST. APIs that validate data fall into this category. For example, to validate ABA routing number, POST /appname/validate-aba-number.
-    • As a “secure GET”. There are cases where a resource that would be retrieved normally via a GET defines query parameters that contain sensitive data. However, the request URI that transmits these parameters is by nature unsecure. In these cases, the query parameters can be transmitted in the body of a POST method, and hence ensure security. Note that a GET request doesn’t allow a body. As with “functional” resources described earlier, the resource name is typically modelled as a /verb-noun phrase, e.e., /retrieve-account.
-    • For partial updates of a resource. As with “functional” resources, described above, the resource name is modeled as a /verb-noun phrase, e.g. /update-account. Alternatively, partial updates can be implemented with a PATCH verb as well.
-                3.1.2.1 HTTP Status Code
+#### POST
+POST method has multiple uses:  
+* To create a new resource instance. The request URI identifies the resource that the new instance is subordinate to. The new instance is populated with the data that’s provided in the message body. This is the most common use of POST.  
+* For functional resources. This is an API that performs an action without acting on a true resource, hence it is known as a functional resource. For these cases, the resource name is modeled as a /verb-noun phrase, and must be called with a POST. APIs that validate data fall into this category. For example, to validate ABA routing number, POST /appname/validate-aba-number.  
+* As a “secure GET”. There are cases where a resource that would be retrieved normally via a GET defines query parameters that contain sensitive data. However, the request URI that transmits these parameters is by nature unsecure. In these cases, the query parameters can be transmitted in the body of a POST method, and hence ensure security. Note that a GET request doesn’t allow a body. As with “functional” resources described earlier, the resource name is typically modeled as a /verb-noun phrase, e.e., /retrieve-account.  
+* For partial updates of a resource. As with “functional” resources, described above, the resource name is modeled as a /verb-noun phrase, e.g. /update-account. Alternatively, partial updates can be implemented with a PATCH verb as well.
+##### HTTP Status Code
 A successful POST request returns one of the following status codes:
-    • 200: Used for validation, “secure GETs”, and partial updates.
-    • 201: Used for synchronous resource creation. The URI of the new resource must be returned in the Location header.
-    • 202: Used for asynchronous resource creation. The request was successfully received an validated by the server, but the requested resource hasn’t yet been created.
-                3.1.2.2 Safety and Idempotency
+* 200: Used for validation, “secure GETs”, and partial updates.
+* 201: Used for synchronous resource creation. The URI of the new resource must be returned in the Location header.
+* 202: Used for asynchronous resource creation. The request was successfully received an validated by the server, but the requested resource hasn’t yet been created.
+##### Safety and Idempotency
 The implementation of a POST method that creates a resource:
-    • Cannot be Safe
-    • Cannot be idempotent
+* Cannot be Safe
+* Cannot be idempotent
 
 The implementation of a POST method that modifies a resource:
-    • Cannot be Safe
-    • Must be idempotent
+* Cannot be Safe
+* Must be idempotent
 
-            3.1.3 PUT
+#### PUT
 A PUT method has two use cases:
     • To replace the resource identified by the request URI.
     • To create a resource, where the ID of the new resource is known and specified by the client in the request URI.
