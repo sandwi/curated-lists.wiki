@@ -25,6 +25,7 @@ Examples:
 ## Prefixes
 Prefixes aren’t treated as separate words.  
 | Wrong | Right |
+| ----- | ----- |
 | isMultiCard | isMulticard |
 | declinedReasonSubType | declinedReasonSubtype
 | inEligibleTransactions | ineligibleTransactions |
