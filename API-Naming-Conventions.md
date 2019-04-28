@@ -11,7 +11,7 @@ Examples:
 * Client-Correlation-Id
 
 ## Query Parameters and Body Parameters: camelCaseWithLeadingLowercase
-* Transactions
+* transactions
 * overLimitAmount
 * ?customerId=12345
 
