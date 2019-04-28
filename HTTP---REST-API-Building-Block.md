@@ -85,8 +85,7 @@ The most common success status for PATCH requests are:
 
 ### DELETE
 A DELETE request deletes the resource identified by URI.  
-  
-Some resources support a “soft-delete”, where the resource is not completely removed, but instead is put into a state of restricted access or capability. For example, an account may be deactivated or a reservation may be cancelled, even though the underlying resources may still reside on the serve. In such cases, it is best to consider the use case from the client’s perspective:
+Some resources support a “soft-delete”, where the resource is not completely removed, but instead is put into a state of restricted access or capability. For example, an account may be deactivated or a reservation may be cancelled, even though the underlying resources may still reside on the server. In such cases, it is best to consider the use case from the client’s perspective:
 * If the client can no longer access the resource, such that a corresponding GET would return a 404, then this a deletion, and modeling a DELETE is appropriate.
 * If a client can access the resource, and perhaps even re-instate the resource, then this is not deletion, so model a PATCH instead, which the client can use to alter a status parameter through a set of enumerated states.
 
