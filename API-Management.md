@@ -21,7 +21,7 @@ APIs that leverage the semantics of the HTTP protocol have built-in advantages. 
 * Design APIs for use across clients and channels  
 APIs should not be built for the needs of a specific client or channel. API should be client agnostic, allowing any client application to take advantage of an API. This will increase re-use as well as reduce future work and allow more productive experimentation and testing of new and innovative applications built on a strong base of APIs.
    
-Table of Content
+# API Design
 * [HTTP - REST API Building-Block](https://github.com/sandwi/curated-lists/wiki/HTTP---REST-API-Building-Block)  
 * URIs and the Hierarchy  
 * API Versioning
