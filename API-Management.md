@@ -1,3 +1,11 @@
+**Table of Content**
+* [Guiding Principles](https://github.com/sandwi/curated-lists/wiki/API-Management#Guiding-Principles)
+* [HTTP - REST API Building-Block](https://github.com/sandwi/curated-lists/wiki/HTTP---REST-API-Building-Block)  
+* [API Resources - URIs and the Hierarchy](https://github.com/sandwi/curated-lists/wiki/API-Resources:-URI-and-Hierarchy)  
+* [API Versioning](https://github.com/sandwi/curated-lists/wiki/API-Versioning)
+* [API Naming Conventions](https://github.com/sandwi/curated-lists/wiki/API-Naming-Conventions)
+* [API Security](https://github.com/sandwi/curated-lists/wiki/API-Security)
+
 # Guiding Principles
 ## Usability  
 A key component of the API usability is simplicity, by which mean the following: 
