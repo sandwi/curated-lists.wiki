@@ -69,7 +69,7 @@ Acronyms are permitted when the acronym is more widely known that the full form 
 An acronym’s capitalization follows the expected camel case style:  
 * reportAsPdf 
 
-## Forbidden Terms
+## Restricted Terms
 The following terms should be avoided when composing element name:  
 * Request
 * Response
