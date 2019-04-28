@@ -234,12 +234,12 @@ This Location header indicates the location, represented as a URI, of. Newly cre
 Example:  
   
 HTTP/1.1 201 Created
-Location: http://api.MyCo.com/accounts/1234567890
+Location: http://api.MyCo.com/users/1234567890
 
 In the above example, the server has created a new resource, indicated by the 201 status code. This Location header provides the URI of the new resource.
 
 ### Custom Headers
-The following headers are defined by MyCo. New custom headers should be formatted as Title-Case-With-Hyphens.
+New custom headers should be formatted as Title-Case-With-Hyphens.
 
 #### Channel-Type
 Channel-Type identifies the channel through which a customer invoked the API. Some examples:
