@@ -24,7 +24,7 @@ See [Semantic Versioning](https://semver.org/) & [Google Cloud API Versioning](h
 ## API Versioning Using URI Path
 In this approach API is part of the URI Path.
 API versions apply to the API basepath, where basepath is the API base folder.
-<API-base-folder-name>/v<MajorVersion>/  
+`<API-base-folder-name>/v<MajorVersion>/`    
 Apply for credit card: URLs like: https://api.myco.com/credid-card/v1/apply  
 
 Rationale:
