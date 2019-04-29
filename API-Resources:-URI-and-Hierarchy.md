@@ -5,7 +5,7 @@ URIs are only those parts of the URL that appear after the HTTP scheme and domai
 # URL Elements
 The elements that make up an API URL are:
 
-* The first element in the URL is the business domain. The business domain does two things: it denotes the accessibility of an API (public or private) and, for public APIs, it identifies the fundamental business area or capability.
+* The first element in the URL is accessibility i.e. private (only for private APIs) and the business domain or service. The business domain identifies the fundamental business area or capability or service.
 
 * A resource represents a class of business objects. There are two type of resources:
   * An instance is an instantiation of a resource.
@@ -40,35 +40,32 @@ The statement-credit folder contains a set of collections that pertain to accoun
 Query parameters are specified after the ? symbol; the & symbol is used to concatenate multiple query parameters. If the example, these are two query parameters: type & select.
 
 ## General Practices
-### New business domains and resource must be approved
-The names and meanings of a new URL business domains and resources need to be reviewed ad approved by an API Management Platform team.
+### Approval Process for new business domains/services and resources
+The names and meanings of a new URL business domains or services and resources are generally reviewed and approved by an API Management Platform or API Governance team.
 
 ### The order of elements in the URL path must echo the resource ontology
 
 **ontology**  
-The sequence of business domains and resources in the URL path must match MyCo ontology. Specifically, elements that are “further down” the path (to the right) are within the scope of the “higher up” elements.
+The sequence of business domains and resources in the URL path must match ontology. Specifically, elements that are “further down” the path (to the right) are within the scope of the “higher up” elements.
 
 Example:  
 * A customer’s accounts: /customers/{customerID}/accounts
 * An account’s transactions: /retail-card/accounts/{accountID}/transactions
-
-
+  
 ### Abbreviations may not be used
-Always use the full form of a word.
-
+Always use the full form of a word.  
 * Correct: /deposits/accounts/{accountId}/transactions
 * Incorrect: /deposits/accounts/{accountId}/txns
 
 ### Express resource as a thing rather than an action
-Resource names are best expressed as noun phrases rather than verbs.
-
+Resource names are best expressed as noun phrases rather than verbs.  
 Examples  
 * Correct: /customers/{customerId}/accounts
 * Incorrect: /customers/{customerId}/get-accounts
 
 ### But use a verb if the resource is truly functional
-If the API that you are designing is truly functional – if it does something rather than act as a “thing” – then use a verb as the resource name. We refer to these ‘verb-like’ resources as functional resources. A functional resource may only use POST as the HTTP verb. If the resource requires other HTTP verbs, then it isn’t a functional resource and so shouldn’t use a verb phrase as its name.
-
+If the API that you are designing is truly functional – if it does something rather than act as a “thing” – then use a verb as the resource name. We refer to these ‘verb-like’ resources as functional resources. A functional resource may only use POST as the HTTP verb. If the resource requires other HTTP verbs, then it isn’t a functional resource and so shouldn’t use a verb phrase as its name.  
+  
 Example  
 * Correct: POST /retail-card/validate-account-number
 * Incorrect:  GET /retail-card/ account-number-validation
