@@ -34,20 +34,46 @@ Rationale:
   * Immediately visible
   * Browser friendly
 
+### Who Uses It
+* Google
+* Facebook
+* Twitter
+
+### Pros
+* Most popular approach to API versioning
+* Version explicitly stated in the URI
+* Enables version navigation and discover-ability
+* Easy to share URL where user can easily consume API via browser
+* Book-markable
+### Cons
+* Leads to multiple URIs for the same resource with different formatting (i.e. versions), which is against REST architecture principles (resource and hence resource identifier is one of the foundational building blocks of Web & REST)
+  * New versions change resource name and location (even though underlying resource is same - same customer or same product)
+* New versions break existing hyperlinks (book-markable but many bookmarks for same underlying resource!)
+* Proliferation of URIs
+* This approach has a pretty big footprint in the code base as introducing breaking changes implies branching the entire API i.e. a whole new tree of representations for the entire API.
+* Version identifiers in the URI are also very inflexible. There is no way to simply evolve the API of a single Resource.
+
 ## API Versioning Using Content Negotiation
+In this approach standard HTTP header `Accept` is used to specify API version by the client in the requesting. E.g.:  
+* curl -X POST -H "Accept: application/json; version=1.0" https://xxx/api/customers
+* curl -X GET -H "Accepts: application/json; version=2.0" https://xxx/api/products
+
+### Who Uses It
+### Pros
+### Cons
 
 ## API Versioning Using Custom HTTP Header
-
+### Who Uses It
+### Pros
+### Cons
 ## API Versioning Using Query Parameter
-
+### Who Uses It
+### Pros
+### Cons
 ## Pros and Cons
 | Versioning Strategy | Pros | Cons | Who Uses It |
 | ------------------- | ---- | ---- | ----- |
-| API Versioning Using URI Path  e.g. /api/v1/customers  /api/v2/products | Most popular approach to API versioning . Version explicitly stated in the URI . Enables version navigation and discover-ability . Easy to share . URL where user can easily consume API via browser . Book-markable | Semantically Incorrect: Leads to multiple URIs for the same resource with different formatting (i.e. versions), which is against REST architecture principles (resource and hence resource identifier is one of the foundational building blocks of Web & REST) . New versions change resource name and location (even though underlying resource is same - same customer or same product)  New versions break existing hyperlinks (book-markable but many bookmarks for same underlying resource!) 
- Proliferation of URIs . This approach has a pretty big footprint in the code base as introducing breaking changes implies branching the entire API i.e. a whole new tree of representations for the entire API.  Version identifiers in the URI are also very inflexible . There is no way to simply evolve the API of a single Resource. | Google   Facebook . Twitter | 
-| API Versioning Using Content Negotiation |
-| API Versioning Using Custom HTTP Header |
-| API Versioning Using Query Parameter | 
+
 
 # API Version Support & Retirement
 When a new version is created, the next-oldest version should continue to be supported for some time (at least 6-12 months) to give time for developers to update their applications.  As retirement deadlines approach, frequent notice to developers should be given so that they are aware of the upcoming change.  Once an API is retired, requests to that API should return a 404 Not Found status (if the API is completely gone) or 400 Bad Request (if new, required parameters were introduced, or old parameters removed).
