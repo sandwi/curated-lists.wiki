@@ -63,7 +63,7 @@ Examples
 * Correct: /customers/{customerId}/accounts
 * Incorrect: /customers/{customerId}/get-accounts
 
-### But use a verb if the resource is truly functional
+### Use a verb if the resource is truly functional
 If the API that you are designing is truly functional – if it does something rather than act as a “thing” – then use a verb as the resource name. We refer to these ‘verb-like’ resources as functional resources. A functional resource may only use POST as the HTTP verb. If the resource requires other HTTP verbs, then it isn’t a functional resource and so shouldn’t use a verb phrase as its name.  
   
 Example  
