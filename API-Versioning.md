@@ -55,15 +55,15 @@ Rationale:
 
 ## API Versioning Using Content Negotiation
 In this approach standard HTTP header `Accept` is used to specify API version by the client in the request. E.g.:  
-* curl -X POST -H "Accept: application/json; version=1.0" https://xxx/api/customers
-* curl -X GET -H "Accepts: application/json; version=2.0" https://xxx/api/products
+* curl -X POST -H "Accept: application/vnd.myco.api+json; version=1.0" https://xxx/api/customers
+* curl -X GET -H "Accept: application/vnd.myco.api+json; version=2.1" https://xxx/api/products
 
 ### Who Uses It
 * [Github APIs](https://developer.github.com/v3/media/)
 * [Capital One](https://developer.capitalone.com/)
 
 ### Pros
-* Standard HTTP protocol semantics of HATEOS
+* Standard HTTP protocol semantics of [HATEOS](https://en.wikipedia.org/wiki/HATEOAS)
 * Server advertises the resources and formats they support, and the client can pick and choose from them
 * Keeps resource URI clean free of versioning - URI never changes i.e. resource name and location never changes
 * Book-markable (but not easily testable - see cons)
@@ -117,7 +117,17 @@ Versioning using Query Parameters, e.g.:
 * If version query parameter is not present, semantics of default version has to be well thought through
 
 ## Recommendation
+Versioning Strategy based on `Versioning Using Content Negotiation` because of standard HTTP protocol semantics of [HATEOS](https://en.wikipedia.org/wiki/HATEOAS).
 
+* RESTful architecture purists prefer and recommend this approach because it adheres to [HATEOS](https://en.wikipedia.org/wiki/HATEOAS) principle where content is negotiated using HTTP standard headers "Accept" and "Content-Type" with no prior knowledge.
+* Clearly separates resource (as expressed via URI) from format (as expressed via media type)
+* The format of resource, as expressed by Accept header in request and Content-Type header in response is semantically clean, keeping resource same, just the format (version different)
+  * E.g. Specifying mp3 or mp4 for video is a good example of content negotiation
+* Server must use HTTP [cache-control headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control) in responses to indicate no caching where caching is not desired
+  * Cache-Control: no-cache
+  * Cache-Control: no-store
+
+* Server advertises the resources and formats they support, and the client can pick and choose from them
 
 # API Version Support & Retirement
 When a new version is created, the next-oldest version should continue to be supported for some time (at least 6-12 months) to give time for developers to update their applications.  As retirement deadlines approach, frequent notice to developers should be given so that they are aware of the upcoming change.  Once an API is retired, requests to that API should return a 404 Not Found status (if the API is completely gone) or 400 Bad Request (if new, required parameters were introduced, or old parameters removed).
