@@ -28,7 +28,7 @@ There are there resources in the URL:
 * Offers is a collection of offers for accounts #12345.
   
 **Collection**  
-There are two collections, _accounts _and _offers_.  
+There are two collections, _accounts_ and _offers_.  
 
 **Instance**
 The account ID 12345, is used as a resource that identifies an instance of a credit card account.  
