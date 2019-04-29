@@ -41,9 +41,23 @@ Rationale:
 ## API Versioning Using Query Parameter
 
 ## Pros and Cons
-| Versioning Strategy | Pros | Cons | Notes |
+| Versioning Strategy | Pros | Cons | Who Uses It |
 | ------------------- | ---- | ---- | ----- |
-| API Versioning Using URI Path | 
+| API Versioning Using URI Path  e.g.
+
+/api/v1/customers . 
+/api/v2/products | Most popular approach to API versioning
+    Version explicitly stated in the URI
+    Enables version navigation and discover-ability
+    Easy to share URL where user can easily consume API via browser
+    Book-markable |     Semantically Incorrect: Leads to multiple URIs for the same resource with different formatting (i.e. versions), which is against REST architecture principles (resource and hence resource identifier is one of the foundational building blocks of Web & REST)
+        New versions change resource name and location (even though underlying resource is same - same customer or same product)
+    New versions break existing hyperlinks (book-markable but many bookmarks for same underlying resource!)
+    Proliferation of URIs
+    This approach has a pretty big footprint in the code base as introducing breaking changes implies branching the entire API i.e. a whole new tree of representations for the entire API.
+    Version identifiers in the URI are also very inflexible. There is no way to simply evolve the API of a single Resource. |     Google
+    Facebook
+    Twitter | 
 | API Versioning Using Content Negotiation |
 | API Versioning Using Custom HTTP Header |
 | API Versioning Using Query Parameter | 
