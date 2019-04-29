@@ -127,10 +127,12 @@ Versioning Strategy based on `Versioning Using Content Negotiation` is recommend
   * Cache-Control: no-cache
   * Cache-Control: no-store
 
+# Default Version
+If an API consumer doesn't specify the version number then the the default version is the highest version number i.e. current version. This is needed for Versioning Strategy:
+* Versioning Using Content Negotiation
+Versioning Using Custom Header
+Versioning Using Query Parameter
+
 # API Version Support & Retirement
 When a new version is created, the next-oldest version should continue to be supported for some time (at least 6-12 months) to give time for developers to update their applications.  As retirement deadlines approach, frequent notice to developers should be given so that they are aware of the upcoming change.  Once an API is retired, requests to that API should return a 404 Not Found status (if the API is completely gone) or 400 Bad Request (if new, required parameters were introduced, or old parameters removed).
 
-# The Client’s Perspective
-From client’s perspective, the APIs are versioned at the endpoint level. The API version is included in the request depending on the approach chosen. If **Versioning with Content Negotiation** is used, the `Accept` header includes the version number.
-
-The client only specifies the API’s major version number. When it receives the call, the API Gateway should route the call to the highest minor version for that major version.
