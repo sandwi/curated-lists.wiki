@@ -28,12 +28,25 @@ API versions apply to the API basepath, where basepath is the API base folder.
 Apply for credit card: URLs like: https://api.myco.com/credid-card/v1/apply  
 
 Rationale:
-    • All resources under the API group in a business domain. When single resource changes, only that group version is incremented.
-    • Asserts mandatory version number
-    • Easy to use
-        ◦ Immediately visible
-        ◦ Browser friendly
-    • Seems to be the most popular choice out there, google search, twitter, linkedin, etc
+* All resources under the API group in a business domain. When single resource changes, only that group version is incremented.
+* Asserts mandatory version number
+* Easy to use
+  * Immediately visible
+  * Browser friendly
+
+## API Versioning Using Content Negotiation
+
+## API Versioning Using Custom HTTP Header
+
+## API Versioning Using Query Parameter
+
+## Pros and Cons
+| Versioning Strategy | Pros | Cons | Notes |
+| ------------------- | ---- | ---- | ----- |
+| API Versioning Using URI Path | 
+| API Versioning Using Content Negotiation |
+| API Versioning Using Custom HTTP Header |
+| API Versioning Using Query Parameter | 
 
 # API Version Support & Retirement
 When a new version is created, the next-oldest version should continue to be supported for some time (at least 6-12 months) to give time for developers to update their applications.  As retirement deadlines approach, frequent notice to developers should be given so that they are aware of the upcoming change.  Once an API is retired, requests to that API should return a 404 Not Found status (if the API is completely gone) or 400 Bad Request (if new, required parameters were introduced, or old parameters removed).
