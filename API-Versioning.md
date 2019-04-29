@@ -54,25 +54,69 @@ Rationale:
 * Version identifiers in the URI are also very inflexible. There is no way to simply evolve the API of a single Resource.
 
 ## API Versioning Using Content Negotiation
-In this approach standard HTTP header `Accept` is used to specify API version by the client in the requesting. E.g.:  
+In this approach standard HTTP header `Accept` is used to specify API version by the client in the request. E.g.:  
 * curl -X POST -H "Accept: application/json; version=1.0" https://xxx/api/customers
 * curl -X GET -H "Accepts: application/json; version=2.0" https://xxx/api/products
 
 ### Who Uses It
+* [Github APIs](https://developer.github.com/v3/media/)
+* [Capital One](https://developer.capitalone.com/)
+
 ### Pros
+* Standard HTTP protocol semantics of HATEOS
+* Server advertises the resources and formats they support, and the client can pick and choose from them
+* Keeps resource URI clean free of versioning - URI never changes i.e. resource name and location never changes
+* Book-markable (but not easily testable - see cons)
+
 ### Cons
+* Difficult to share URL where user can easily consume API via browser
+* Version is hidden in header, not explicit
+* Difficult to test (via browsers without plugins like postman or similar)
+* HTTP caching can provide wrong/stale content
 
 ## API Versioning Using Custom HTTP Header
+Versioning using Custom Version Header, e.g.:
+* curl -H "Accepts-version: 1.0" https://xxx/api/customers
+* curl -H "Accepts-version: 2.0" https://xxx/api/products
+
 ### Who Uses It
+* [Yodlee](https://developer.yodlee.com/docs/api/1.1/getting-started)
+
 ### Pros
+* Keeps resource URI clean free of versioning - URI never changes i.e. resource name and location never changes
+* Book-markable (but not easily testable - see cons)
+
 ### Cons
+* An attempt to re-invent content negotiation when its already defined using standard HTTP header with well understood semantics
+* Being a non-standard header, intervening network devices (routers, firewalls etc.) can drop custom header or reject request entirely
+* HTTP caching can provide wrong/stale content
+* Difficult to share URL where user can easily consume API via browser
+* If custom version header is not present, semantics of default version has to be well thought through
+* Version is hidden in header, not explicit
+* Difficult to test (via browsers without plugins like postman or similar)
+* Leads to RPC style of interaction (like SOAP)
+
 ## API Versioning Using Query Parameter
+Versioning using Query Parameters, e.g.:
+/api/customers?version=1
+/api/products?version=2
+
 ### Who Uses It
+* Amazon
+* Google
+* Netflix
+
 ### Pros
+* Book-markable
+* URI doesn't change with new versions of the API, hence doesn't break hyperlinks
+* Version explicitly stated in the Query Parameter
+* Easy to share URL where user can easily consume API via browser
 ### Cons
-## Pros and Cons
-| Versioning Strategy | Pros | Cons | Who Uses It |
-| ------------------- | ---- | ---- | ----- |
+* The service has to parse the version query parameter and then route request to correct version implementation
+* Makes it harder to route requests to correct version of API
+* If version query parameter is not present, semantics of default version has to be well thought through
+
+## Recommendation
 
 
 # API Version Support & Retirement
