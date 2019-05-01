@@ -60,7 +60,7 @@ In general, names must not be abbreviated or truncated:
 | relTyp | relationshipType|
   
 ## Acronyms
-Acronyms are permitted when the acronym is more widely known that the full form of a word or phrase"  
+Acronyms are permitted when the acronym is more widely known than the full form of a word or phrase:  
 * Common terms: gif, png, pin, vin, pdf and so on.
 * Banking specific terms: aba (American Bankers Association), pan (Primary Account Number) and so on.
 
