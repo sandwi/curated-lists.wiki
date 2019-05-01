@@ -15,11 +15,10 @@ Examples:
 * overLimitAmount
 * ?customerId=12345
 
-## Enumerated Values: CamelCaseWithLeadingUpperCase or ALL_CAPS_DELIMITED_BY_UNDERSCORE
+## Enumerated Values: ALL_CAPS_DELIMITED_BY_UNDERSCORE
 
 | Style | Examples |
 | ----- | -------- |
-| CamelCaseWithLeadingUpperCase | SelfEmployed, Pending |
 | UNDERSCORE | VERIFICATION_REQUIRED, PHONE_CALL |
 
 ## Prefixes
@@ -46,7 +45,7 @@ If an element carries a tuple value (one or more interdependent or ordered value
   
 Higher order tuples should not be mistaken for unordered lists or arrays. The two properties in the following examples carry more than one datum, but the collected values express a single “thing”; thus, the properties names are singular:
 * “geolocation”: “-50.234, 83.543”
-* “priceEarningsRatio”: [5,4]
+* “aspectRatio”: [16,9] or 16:9
   
 If the value of an element is a list or an array of independent, unordered values, the element’s name is plural:
 * transactionIds: “12345, 98765, 56789”
@@ -57,14 +56,13 @@ In general, names must not be abbreviated or truncated:
 | Incorrect | Correct |
 | --------  | ------- |
 | lob | lineOfBusiness |
-| transAmt | transactionAmount |
 | prodNm | productName |
-
-           
+| relTyp | relationshipType|
+  
 ## Acronyms
 Acronyms are permitted when the acronym is more widely known that the full form of a word or phrase"  
 * Common terms: gif, png, pin, vin, pdf and so on.
-* Banking specific terms: aba (American Bankers Association), iban (International Bank Account Number) and so on.
+* Banking specific terms: aba (American Bankers Association), pan (Primary Account Number) and so on.
 
 An acronym’s capitalization follows the expected camel case style:  
 * reportAsPdf 
