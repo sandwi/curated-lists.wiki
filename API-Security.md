@@ -33,3 +33,6 @@ Although for a client that is a single page web application i.e. it runs entirel
 If the client is a native application such as a mobile app we should implement the [password grant](https://tools.ietf.org/html/rfc6749#section-1.3.3).
 
 Third party native applications should use the [authorization code grant](https://oauth2.thephpleague.com/authorization-server/auth-code-grant/) (via the native browser, not an embedded browser - e.g. for iOS push the user to Safari or use [SFSafariViewController](https://developer.apple.com/library/ios/documentation/SafariServices/Reference/SFSafariViewController_Ref/), don't use an embedded [WKWebView](https://developer.apple.com/library/ios/documentation/WebKit/Reference/WKWebView_Ref/)).
+
+# Entitlements or Granular Permissions
+OAuth2 Authorization Servers don't implement Entitlements (aka granular permissions) for users. Entitlement interpretation and validation capabilities are specific to a service, hence these are implemented by the service or via an Entitlement Service. OAuth2 provides facilities for implementing granular permissions using "aud" (audience), "scope" and other custom claims that can be included in the JWT. But interpretation and enforcement is service specific. 
