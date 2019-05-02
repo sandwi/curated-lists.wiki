@@ -2,7 +2,7 @@
 [OAuth2](https://oauth.net/2/) is standard mechanism to protect REST APIs. OAuth2 offers 4 types of flows called Authorization Grant Types to protect APIs.  
 
 ## OAuth2 Grant Type Decision Logic
-This section assumes familiarity with OAuth2.0 grant types. If not, please review [OAuth2 Grant Types(https://oauth.net/2/grant-types/) and [RFC6749](https://tools.ietf.org/html/rfc6749#section-1.3) section 1.3 on Authorization Grant.
+This section assumes familiarity with OAuth2.0 grant types. If not, please review [OAuth2 Grant Types](https://oauth.net/2/grant-types/) and [RFC6749](https://tools.ietf.org/html/rfc6749#section-1.3) section 1.3 on Authorization Grant.
 
 An OAuth2.0 grant is a method of acquiring an access token. Deciding which grants to implement depends on the type of client the end-user will be using, and the experience that is desired for end-users. Figure below shows the decision logic for selecting which grant type to use based on the client.
 
