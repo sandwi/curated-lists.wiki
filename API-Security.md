@@ -10,7 +10,7 @@ An OAuth2.0 grant is a method of acquiring an access token. Deciding which grant
 
 **First party or third party client?**
 
-A first party client is a client that we trust enough to handle the end user’s authorization credentials. For example iPhone & Android apps developed and are owned by a company, therefore these can be implicitly trusted.
+A first party client is a client that we trust enough to handle the end user’s authorization credentials. For example iPhone & Android apps are developed and owned by a company, therefore these can be implicitly trusted.
 
 A third party client is a client that we don’t trust i.e. apps not developed by the company. These apps are developed by partners or other providers, and can be native apps or single page web apps.
 
